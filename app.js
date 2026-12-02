@@ -10,7 +10,139 @@ const activities=[['散步',3],['快走',4.8],['慢跑',7],['自行車',6],['重
 const foodBy=i=>db.foods.find(f=>f.id===i);const calc=p=>Math.round((foodBy(p.food)?.k||0)*p.g/100*10)/10;const sum=(a,key)=>a.reduce((s,x)=>s+Number(x[key]||0),0);const daily=k=>db[k].filter(x=>x.date===date);const latest=(k)=>db[k].filter(x=>x.date<=date).sort((a,b)=>b.date.localeCompare(a.date))[0];const num=v=>Number.isFinite(+v)&&v!==''?+v:null;const val=(name)=>$('#'+name).value;const fmt=n=>Math.round(n*10)/10;
 function formField(key,label,value='',type='number',extra=''){return `<label>${esc(label)}<input id="${key}" type="${type}" value="${esc(value)}" ${type==='number'?'min="0" step="any"':''} ${extra}></label>`}
 function card(title,body){return `<section class="card"><h2>${title}</h2>${body}</section>`}function remove(k,i){db[k]=db[k].filter(x=>x.id!==i);save();render()}function add(k,obj){db[k].push({id:id(),date,...obj});save();render()}function rows(k,arr,format){return arr.length?arr.map(x=>`<div class="entry"><div>${format(x)}</div><button class="danger" data-del="${k}" data-id="${esc(x.id)}">刪除</button></div>`).join(''):'<p class="muted">尚無紀錄 🌱</p>'}
-function mascot(){return `<svg class="mascot" viewBox="0 0 180 150" role="img" aria-label="可愛兔兔與植物"><ellipse cx="90" cy="139" rx="76" ry="9" fill="#b9cba9"/><path d="M54 52Q33 8 53 9Q72 9 74 52M83 51Q87 3 103 13Q116 20 101 58" fill="#fffaf0" stroke="#718c70" stroke-width="3"/><ellipse cx="78" cy="86" rx="48" ry="40" fill="#fffaf0" stroke="#718c70" stroke-width="3"/><circle cx="61" cy="80" r="3" fill="#465349"/><circle cx="93" cy="80" r="3" fill="#465349"/><path d="M72 90q6 7 12 0" fill="none" stroke="#465349" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="92" rx="8" ry="5" fill="#f5c6bc"/><ellipse cx="104" cy="92" rx="8" ry="5" fill="#f5c6bc"/><path d="M130 105h35l-7 28h-21z" fill="#e6a98c"/><path d="M148 105V65Q124 55 128 82Q135 92 148 93Q174 85 170 70Q155 65 148 88" fill="#91b58a" stroke="#718c70" stroke-width="2"/></svg>`}
+
+function mascot() {
+    return `
+    <svg class="mascot"
+         viewBox="0 0 220 200"
+         role="img"
+         aria-label="抱著粉紅色愛心的奶油兔兔">
+
+        <!-- 地面陰影 -->
+        <ellipse cx="110" cy="184"
+                 rx="85" ry="10"
+                 fill="#EED4D5"/>
+
+        <!-- 左耳 -->
+        <ellipse cx="75" cy="43"
+                 rx="18" ry="37"
+                 transform="rotate(-15 75 43)"
+                 fill="#FFF8EC"
+                 stroke="#B9978D"
+                 stroke-width="3"/>
+
+        <!-- 左耳內側 -->
+        <ellipse cx="75" cy="43"
+                 rx="9" ry="26"
+                 transform="rotate(-15 75 43)"
+                 fill="#F5C5D5"/>
+
+        <!-- 右耳 -->
+        <ellipse cx="125" cy="40"
+                 rx="18" ry="37"
+                 transform="rotate(13 125 40)"
+                 fill="#FFF8EC"
+                 stroke="#B9978D"
+                 stroke-width="3"/>
+
+        <!-- 右耳內側 -->
+        <ellipse cx="125" cy="40"
+                 rx="9" ry="26"
+                 transform="rotate(13 125 40)"
+                 fill="#F5C5D5"/>
+
+        <!-- 身體 -->
+        <ellipse cx="100" cy="145"
+                 rx="44" ry="38"
+                 fill="#FFF8EC"
+                 stroke="#B9978D"
+                 stroke-width="3"/>
+
+        <!-- 頭部 -->
+        <ellipse cx="100" cy="100"
+                 rx="59" ry="45"
+                 fill="#FFF8EC"
+                 stroke="#B9978D"
+                 stroke-width="3"/>
+
+        <!-- 眼睛 -->
+        <circle cx="81" cy="97" r="4"
+                fill="#68544F"/>
+
+        <circle cx="119" cy="97" r="4"
+                fill="#68544F"/>
+
+        <!-- 腮紅 -->
+        <ellipse cx="62" cy="111"
+                 rx="11" ry="6"
+                 fill="#F5BACA"/>
+
+        <ellipse cx="138" cy="111"
+                 rx="11" ry="6"
+                 fill="#F5BACA"/>
+
+        <!-- 鼻子及嘴巴 -->
+        <ellipse cx="100" cy="105"
+                 rx="4" ry="3"
+                 fill="#B98986"/>
+
+        <path d="M100 108
+                 Q94 117 89 110
+                 M100 108
+                 Q106 117 111 110"
+              fill="none"
+              stroke="#94716A"
+              stroke-width="2"
+              stroke-linecap="round"/>
+
+        <!-- 愛心 -->
+        <path d="M100 173
+                 C88 160 62 147 67 133
+                 C72 119 89 123 100 136
+                 C111 123 128 119 133 133
+                 C138 147 112 160 100 173Z"
+              fill="#F4B8CC"
+              stroke="#D99BB1"
+              stroke-width="2"/>
+
+        <!-- 兔兔的手 -->
+        <ellipse cx="69" cy="145"
+                 rx="10" ry="13"
+                 fill="#FFF8EC"
+                 stroke="#B9978D"
+                 stroke-width="2"/>
+
+        <ellipse cx="131" cy="145"
+                 rx="10" ry="13"
+                 fill="#FFF8EC"
+                 stroke="#B9978D"
+                 stroke-width="2"/>
+
+        <!-- 裝飾小愛心 -->
+        <path d="M184 62
+                 C173 50 162 60 184 78
+                 C206 60 195 50 184 62Z"
+              fill="#E9A8BF"/>
+
+        <path d="M30 70
+                 C22 61 14 69 30 82
+                 C46 69 38 61 30 70Z"
+              fill="#F5C5D5"/>
+
+        <!-- 星星 -->
+        <path d="M183 100
+                 L187 110
+                 L197 114
+                 L187 118
+                 L183 128
+                 L179 118
+                 L169 114
+                 L179 110Z"
+              fill="#F5D8AA"/>
+
+    </svg>`;
+}
+{return `<svg class="mascot" viewBox="0 0 180 150" role="img" aria-label="可愛兔兔與植物"><ellipse cx="90" cy="139" rx="76" ry="9" fill="#b9cba9"/><path d="M54 52Q33 8 53 9Q72 9 74 52M83 51Q87 3 103 13Q116 20 101 58" fill="#fffaf0" stroke="#718c70" stroke-width="3"/><ellipse cx="78" cy="86" rx="48" ry="40" fill="#fffaf0" stroke="#718c70" stroke-width="3"/><circle cx="61" cy="80" r="3" fill="#465349"/><circle cx="93" cy="80" r="3" fill="#465349"/><path d="M72 90q6 7 12 0" fill="none" stroke="#465349" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="92" rx="8" ry="5" fill="#f5c6bc"/><ellipse cx="104" cy="92" rx="8" ry="5" fill="#f5c6bc"/><path d="M130 105h35l-7 28h-21z" fill="#e6a98c"/><path d="M148 105V65Q124 55 128 82Q135 92 148 93Q174 85 170 70Q155 65 148 88" fill="#91b58a" stroke="#718c70" stroke-width="2"/></svg>`}
 function home(){let sleep=latest('sleep');return `<section class="hero"><div><span class="pill">HELLO, ${esc(db.profile.name||'今天的你')}</span><h2>慢慢來，也是一種進步。</h2><p>吃得舒服、動得開心、好好休息。</p></div>${mascot()}</section><div class="grid">${[['🍙 今日飲食',fmt(sum(daily('food'),'kcal'))+' kcal','food'],['👟 今日步數',sum(daily('steps'),'count').toLocaleString()+' 步','activity'],['🌿 運動期間消耗',Math.round(sum(daily('exercise'),'kcal'))+' kcal','activity'],['🌙 最近睡眠',sleep?fmt(sleep.hours)+' 小時':'尚未紀錄','sleep']].map(([t,v,p])=>`<section class="card"><div>${t}</div><div class="metric">${v}</div><button class="secondary" data-page="${p}">查看紀錄</button></section>`).join('')}</div>${card('今日飲食日記',rows('food',daily('food'),x=>`<b>${esc(x.name)}</b><br><small>${esc(x.meal)} · ${fmt(x.kcal)} kcal</small>`))}${card('💌 小日子的提醒','<p>熱量只是營養資訊的一部分。規律吃飯、適量活動、充分睡眠同樣重要；不需要用運動抵銷食物。</p>')}`}
 function foodOptions(selected=''){return db.foods.map(f=>`<option value="${esc(f.id)}" ${f.id===selected?'selected':''}>${esc(f.name)} · ${f.k} kcal/100g</option>`).join('')}
 function foodPage(){return card('🍙 客製化餐點',`<label>選擇餐點<select id="mealSelect"><option value="">自訂餐點</option>${db.meals.map(m=>`<option value="${esc(m.id)}" ${m.id===selectedMeal?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label><div id="parts"></div><div class="actions"><button id="partAdd" class="secondary">＋ 加入食材</button></div><div class="total" id="foodTotal"></div><div class="formgrid">${formField('mealName','餐點名稱',db.meals.find(m=>m.id===selectedMeal)?.name||'','text')}<label>餐別<select id="mealType"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option></select></label></div><div class="actions"><button id="logMeal">儲存飲食紀錄</button><button id="saveMeal" class="secondary">另存為常用餐點</button></div><p class="muted">可取消勾選醬料、調整克數。外食份量與用油不同，結果為估算。</p>`)+card('當日飲食',rows('food',daily('food'),x=>`<b>${esc(x.name)}</b> · ${fmt(x.kcal)} kcal<br><small>${esc(x.meal)}｜${(x.parts||[]).map(p=>esc(p.name)+' '+p.g+'g').join('、')}</small>`))}
