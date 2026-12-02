@@ -1,1 +1,209 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小日子 FitLife</title><link rel="stylesheet" href="style.css"></head><body><aside><div class="brand">🌱 小日子 <small>FitLife</small></div><nav id="nav"></nav><p class="note">照顧自己，不必追求完美。</p></aside><main><header><div><small>YOUR LITTLE WELLNESS JOURNAL</small><h1 id="heading">今天的小日子</h1></div><input type="date" id="date" aria-label="紀錄日期"></header><div id="view"></div><footer>🌷 每一天的照顧，都值得記下來。｜數據為參考，非醫療診斷。</footer></main><script src="app.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>小日子 FitLife ♡</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- 註冊與登入介面 -->
+
+    <section id="auth" class="auth">
+
+        <div class="auth-art" id="authArt">
+        </div>
+
+        <div class="card auth-card">
+
+            <span class="pill">
+                ♡ 小日子 FitLife
+            </span>
+
+            <h1 id="authTitle">
+                歡迎回家 🌷
+            </h1>
+
+            <p id="authIntro">
+                為自己留一點溫柔的時間。
+            </p>
+
+            <form id="authForm">
+
+                <label>
+                    電子郵件 Email
+
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="example@email.com"
+                        autocomplete="email"
+                        required>
+                </label>
+
+                <label>
+                    密碼 Password
+
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="請輸入至少 8 位密碼"
+                        autocomplete="current-password"
+                        minlength="8"
+                        required>
+                </label>
+
+                <button
+                    id="authSubmit"
+                    type="submit">
+
+                    登入
+
+                </button>
+
+            </form>
+
+            <button
+                id="authToggle"
+                class="secondary">
+
+                還沒有帳號？註冊
+
+            </button>
+
+            <p id="authMsg" role="status"></p>
+
+            <p class="muted"
+               style="text-align:center; margin-top:24px;">
+
+                ♡ 你的私人健康生活手帳 ♡
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- 側邊功能導覽列 -->
+
+    <aside hidden>
+
+        <div class="brand">
+
+            🐰 小日子
+
+            <small>FitLife</small>
+
+        </div>
+
+        <nav id="nav"></nav>
+
+        <p class="note">
+
+            ♡ 每天進步一點點，<br>
+            也記得好好照顧自己。
+
+        </p>
+
+    </aside>
+
+    <!-- 會員主頁面 -->
+
+    <main hidden>
+
+        <header>
+
+            <div>
+
+                <small>
+                    YOUR LITTLE WELLNESS JOURNAL
+                </small>
+
+                <h1 id="heading">
+                    今天的小日子
+                </h1>
+
+            </div>
+
+            <div>
+
+                <input
+                    type="date"
+                    id="date"
+                    aria-label="紀錄日期">
+
+                <button
+                    id="logout"
+                    class="secondary">
+
+                    登出
+
+                </button>
+
+                <small
+                    id="syncStatus"
+                    role="status">
+                </small>
+
+                <button
+                    id="retrySave"
+                    class="secondary">
+
+                    重試儲存
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- 各項健康管理功能 -->
+
+        <div id="view"></div>
+
+        <footer>
+
+            🌷 每一天的照顧，都值得記下來。
+
+            <br>
+
+            數據僅供參考，非醫療診斷。
+
+        </footer>
+
+    </main>
+
+    <!-- Supabase 會員登入 -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+    <script src="config.js"></script>
+
+    <script src="app.js"></script>
+
+    <script src="auth.js"></script>
+
+</body>
+
+</html>
