@@ -9,7 +9,12 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
+    <meta name="theme-color"
+          content="#FAF5ED">
+
     <title>小日子 FitLife ♡</title>
+
+    <!-- 網站字體 -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -18,21 +23,78 @@
           href="https://fonts.gstatic.com"
           crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <!-- 網站美術設計 -->
+
+    <link rel="stylesheet"
+          href="style.css?v=4">
+
+    <style>
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #authMsg {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        #loadingStatus {
+            color: #A96F84;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 16px;
+        }
+
+        .fallback-mascot {
+            font-size: 100px;
+            line-height: 1.4;
+        }
+
+        .auth-error {
+            background: #FCE4EC;
+            border: 1px solid #E7B9C8;
+            color: #A45C76;
+            padding: 12px;
+            border-radius: 14px;
+            margin-top: 12px;
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-    <!-- 註冊與登入介面 -->
+    <!-- =========================
+         會員登入及註冊頁面
+    ========================== -->
 
     <section id="auth" class="auth">
 
+        <!-- 左側卡通區域 -->
+
         <div class="auth-art" id="authArt">
+
+            <div class="fallback-mascot">
+                🐰
+            </div>
+
+            <h2>
+                每天一點點，照顧自己 ♡
+            </h2>
+
+            <p>
+                你的私人健康生活手帳
+            </p>
+
         </div>
+
+        <!-- 右側會員登入卡片 -->
 
         <div class="card auth-card">
 
@@ -48,9 +110,13 @@
                 為自己留一點溫柔的時間。
             </p>
 
-            <form id="authForm">
+            <form id="authForm"
+                  onsubmit="event.preventDefault();">
+
+                <!-- 電子郵件 -->
 
                 <label>
+
                     電子郵件 Email
 
                     <input
@@ -59,9 +125,13 @@
                         placeholder="example@email.com"
                         autocomplete="email"
                         required>
+
                 </label>
 
+                <!-- 密碼 -->
+
                 <label>
+
                     密碼 Password
 
                     <input
@@ -71,11 +141,15 @@
                         autocomplete="current-password"
                         minlength="8"
                         required>
+
                 </label>
+
+                <!-- 登入按鈕 -->
 
                 <button
                     id="authSubmit"
-                    type="submit">
+                    type="submit"
+                    disabled>
 
                     登入
 
@@ -83,15 +157,32 @@
 
             </form>
 
+            <!-- 註冊切換按鈕 -->
+
             <button
                 id="authToggle"
-                class="secondary">
+                type="button"
+                class="secondary"
+                disabled>
 
                 還沒有帳號？註冊
 
             </button>
 
-            <p id="authMsg" role="status"></p>
+            <!-- 登入訊息 -->
+
+            <p id="authMsg"
+               role="status"
+               aria-live="polite">
+            </p>
+
+            <!-- 程式載入狀態 -->
+
+            <p id="loadingStatus">
+
+                正在準備你的小日子…
+
+            </p>
 
             <p class="muted"
                style="text-align:center; margin-top:24px;">
@@ -104,7 +195,10 @@
 
     </section>
 
-    <!-- 側邊功能導覽列 -->
+
+    <!-- =========================
+         側邊導覽列
+    ========================== -->
 
     <aside hidden>
 
@@ -112,7 +206,9 @@
 
             🐰 小日子
 
-            <small>FitLife</small>
+            <small>
+                FitLife
+            </small>
 
         </div>
 
@@ -120,14 +216,20 @@
 
         <p class="note">
 
-            ♡ 每天進步一點點，<br>
+            ♡ 每天進步一點點，
+
+            <br>
+
             也記得好好照顧自己。
 
         </p>
 
     </aside>
 
-    <!-- 會員主頁面 -->
+
+    <!-- =========================
+         會員主頁面
+    ========================== -->
 
     <main hidden>
 
@@ -136,23 +238,32 @@
             <div>
 
                 <small>
+
                     YOUR LITTLE WELLNESS JOURNAL
+
                 </small>
 
                 <h1 id="heading">
-                    今天的小日子
+
+                    今天的小日子 ♡
+
                 </h1>
 
             </div>
 
             <div>
 
+                <!-- 紀錄日期 -->
+
                 <input
                     type="date"
                     id="date"
                     aria-label="紀錄日期">
 
+                <!-- 登出 -->
+
                 <button
+                    type="button"
                     id="logout"
                     class="secondary">
 
@@ -160,12 +271,17 @@
 
                 </button>
 
+                <!-- 雲端同步狀態 -->
+
                 <small
                     id="syncStatus"
                     role="status">
                 </small>
 
+                <!-- 重新儲存 -->
+
                 <button
+                    type="button"
                     id="retrySave"
                     class="secondary">
 
@@ -177,7 +293,7 @@
 
         </header>
 
-        <!-- 各項健康管理功能 -->
+        <!-- 各項功能的顯示位置 -->
 
         <div id="view"></div>
 
@@ -193,16 +309,208 @@
 
     </main>
 
-    <!-- Supabase 會員登入 -->
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    <!-- =========================
+         JavaScript 錯誤偵測
+    ========================== -->
+
+    <script>
+
+        window.fitlifeLoadFailed = false;
+
+        function showLoadError(message) {
+
+            window.fitlifeLoadFailed = true;
+
+            const status =
+                document.getElementById('loadingStatus');
+
+            const submit =
+                document.getElementById('authSubmit');
+
+            const toggle =
+                document.getElementById('authToggle');
+
+            if (status) {
+
+                status.textContent = message;
+
+                status.classList.add('auth-error');
+
+            }
+
+            if (submit) {
+
+                submit.disabled = true;
+
+            }
+
+            if (toggle) {
+
+                toggle.disabled = true;
+
+            }
+
+        }
+
+        window.addEventListener('error', function(event) {
+
+            if (event.target instanceof HTMLScriptElement) {
+
+                showLoadError(
+                    '程式載入失敗：' + event.target.src
+                );
+
+                return;
+
+            }
+
+            if (event.message) {
+
+                showLoadError(
+
+                    '程式發生錯誤：' +
+
+                    event.message +
+
+                    '（第 ' +
+
+                    event.lineno +
+
+                    ' 行）'
+
+                );
+
+            }
+
+        }, true);
+
     </script>
 
-    <script src="config.js"></script>
 
-    <script src="app.js"></script>
+    <!-- =========================
+         Supabase 套件
+    ========================== -->
 
-    <script src="auth.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+
+
+    <!-- =========================
+         Supabase 連線設定
+    ========================== -->
+
+    <script src="config.js?v=4"></script>
+
+
+    <!-- =========================
+         健康管理核心功能
+    ========================== -->
+
+    <script src="app.js?v=4"></script>
+
+
+    <!-- =========================
+         會員登入及註冊功能
+    ========================== -->
+
+    <script src="auth.js?v=4"></script>
+
+
+    <!-- =========================
+         確認系統是否正常載入
+    ========================== -->
+
+    <script>
+
+        window.addEventListener('DOMContentLoaded', () => {
+
+            if (window.fitlifeLoadFailed) {
+
+                return;
+
+            }
+
+            if (!window.supabase) {
+
+                showLoadError(
+                    'Supabase 套件載入失敗。'
+                );
+
+                return;
+
+            }
+
+            if (!window.FIT_CONFIG) {
+
+                showLoadError(
+                    '找不到 config.js 連線設定。'
+                );
+
+                return;
+
+            }
+
+            if (typeof window.fitOpen !== 'function') {
+
+                showLoadError(
+                    'app.js 未正常載入，請檢查程式碼。'
+                );
+
+                return;
+
+            }
+
+            if (typeof mascot !== 'function') {
+
+                showLoadError(
+                    'app.js 缺少 mascot() 函數。'
+                );
+
+                return;
+
+            }
+
+            if (!window.fitClient) {
+
+                showLoadError(
+                    'auth.js 未成功初始化會員系統。'
+                );
+
+                return;
+
+            }
+
+            if (
+                typeof document.getElementById(
+                    'authForm'
+                ).onsubmit !== 'function'
+            ) {
+
+                showLoadError(
+                    '會員登入事件未成功設定。'
+                );
+
+                return;
+
+            }
+
+            document.getElementById(
+                'authSubmit'
+            ).disabled = false;
+
+            document.getElementById(
+                'authToggle'
+            ).disabled = false;
+
+            document.getElementById(
+                'loadingStatus'
+            ).textContent = '';
+
+        });
+
+    </script>
 
 </body>
 
