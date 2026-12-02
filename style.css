@@ -671,3 +671,257 @@ footer {
         transition: none !important;
     }
 }
+
+/* =================================
+   FitLife AI 智慧圖片辨識
+   奶油米色 × 寶寶粉色
+================================= */
+
+.ai-card {
+    background: #FFFDF9;
+    border: 1px solid #EEDDD9;
+    border-radius: 28px;
+    padding: 25px;
+}
+
+.ai-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px;
+    background: linear-gradient(
+        120deg,
+        #FCE4EC,
+        #FFF2E5
+    );
+    border-radius: 22px;
+    margin-bottom: 20px;
+}
+
+.ai-heading h2 {
+    color: #A96F84;
+    margin: 10px 0;
+}
+
+.ai-heading p {
+    color: #967A75;
+    margin: 0;
+    font-size: 14px;
+}
+
+.ai-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #F5CCD8;
+    color: #92556D;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.ai-bunny {
+    font-size: 64px;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.ai-upload {
+    border: 2px dashed #E5B6C7;
+    background: #FFF8F5;
+    padding: 25px;
+    border-radius: 23px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.ai-camera {
+    font-size: 45px;
+    margin-bottom: 8px;
+}
+
+.ai-upload h3 {
+    color: #A96F84;
+    margin: 6px 0;
+}
+
+.ai-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.ai-buttons button {
+    flex: 1;
+    min-width: 130px;
+}
+
+.ai-preview {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    max-height: 340px;
+    object-fit: contain;
+    margin: 18px auto 0;
+    border-radius: 22px;
+    border: 1px solid #EEDDD9;
+    background: #FFFFFF;
+}
+
+.ai-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    margin: 16px 0;
+    color: #856C65;
+}
+
+.ai-consent input {
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.ai-analyze {
+    width: 100%;
+    padding: 15px;
+    border-radius: 18px;
+    font-size: 16px;
+    background: #C989A1;
+    color: #FFFFFF;
+}
+
+.ai-analyze:hover {
+    background: #B87590;
+}
+
+.ai-status {
+    color: #A96F84;
+    font-size: 14px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.ai-result {
+    padding-top: 18px;
+    margin-top: 22px;
+    border-top: 1px dashed #E5B6C7;
+}
+
+.ai-result label {
+    margin: 10px 0;
+}
+
+.ai-ingredient {
+    background: #FFF7F5;
+    border: 1px solid #F0DFDC;
+    border-radius: 20px;
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.ai-check {
+    color: #A96F84;
+    font-size: 13px;
+}
+
+.ai-ingredient-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ai-item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.ai-item-footer b {
+    color: #A96F84;
+}
+
+.ai-total {
+    background: linear-gradient(
+        120deg,
+        #FCE4EC,
+        #F8D7E1
+    );
+    border-radius: 22px;
+    padding: 22px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.ai-total small {
+    color: #A96F84;
+}
+
+#aiTotal {
+    font-size: 35px;
+    color: #A96F84;
+    font-weight: 900;
+}
+
+.ai-notes {
+    background: #FAF0E5;
+    border-radius: 18px;
+    padding: 15px;
+    margin: 18px 0;
+    color: #856C65;
+    font-size: 13px;
+}
+
+.ai-notes p {
+    margin: 7px 0;
+}
+
+@media (max-width: 700px) {
+
+    .ai-card {
+        padding: 15px;
+    }
+
+    .ai-heading {
+        padding: 15px;
+    }
+
+    .ai-heading h2 {
+        font-size: 18px;
+    }
+
+    .ai-bunny {
+        font-size: 42px;
+    }
+
+    .ai-upload {
+        padding: 18px;
+    }
+
+    .ai-buttons {
+        flex-direction: column;
+    }
+
+    .ai-buttons button {
+        width: 100%;
+    }
+
+    #aiTotal {
+        font-size: 28px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ai-bunny {
+        animation: none;
+    }
+
+}
+
