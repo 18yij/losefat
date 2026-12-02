@@ -27,10 +27,10 @@
         href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- 網站美術設計 -->
+    <!-- 網站樣式 -->
 
     <link rel="stylesheet"
-          href="style.css?v=4">
+          href="style.css?v=6">
 
     <style>
 
@@ -64,6 +64,36 @@
             margin-top: 12px;
         }
 
+        .connection-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: #967A75;
+            margin-top: 18px;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #D6B49C;
+            display: inline-block;
+        }
+
+        .status-dot.online {
+            background: #84B58A;
+        }
+
+        .status-dot.offline {
+            background: #D98080;
+        }
+
+        #connectionText {
+            overflow-wrap: anywhere;
+        }
+
     </style>
 
 </head>
@@ -94,7 +124,7 @@
 
         </div>
 
-        <!-- 右側會員登入卡片 -->
+        <!-- 會員登入卡片 -->
 
         <div class="card auth-card">
 
@@ -113,7 +143,7 @@
             <form id="authForm"
                   onsubmit="event.preventDefault();">
 
-                <!-- 電子郵件 -->
+                <!-- Email -->
 
                 <label>
 
@@ -128,7 +158,7 @@
 
                 </label>
 
-                <!-- 密碼 -->
+                <!-- Password -->
 
                 <label>
 
@@ -157,7 +187,7 @@
 
             </form>
 
-            <!-- 註冊切換按鈕 -->
+            <!-- 註冊按鈕 -->
 
             <button
                 id="authToggle"
@@ -176,13 +206,30 @@
                aria-live="polite">
             </p>
 
-            <!-- 程式載入狀態 -->
+            <!-- 系統載入狀態 -->
 
             <p id="loadingStatus">
 
                 正在準備你的小日子…
 
             </p>
+
+            <!-- Supabase 連線狀態 -->
+
+            <div class="connection-status">
+
+                <span
+                    id="connectionDot"
+                    class="status-dot">
+                </span>
+
+                <span id="connectionText">
+
+                    正在確認雲端連線
+
+                </span>
+
+            </div>
 
             <p class="muted"
                style="text-align:center; margin-top:24px;">
@@ -238,22 +285,18 @@
             <div>
 
                 <small>
-
                     YOUR LITTLE WELLNESS JOURNAL
-
                 </small>
 
                 <h1 id="heading">
-
                     今天的小日子 ♡
-
                 </h1>
 
             </div>
 
             <div>
 
-                <!-- 紀錄日期 -->
+                <!-- 日期 -->
 
                 <input
                     type="date"
@@ -271,14 +314,14 @@
 
                 </button>
 
-                <!-- 雲端同步狀態 -->
+                <!-- 雲端同步 -->
 
                 <small
                     id="syncStatus"
                     role="status">
                 </small>
 
-                <!-- 重新儲存 -->
+                <!-- 重試儲存 -->
 
                 <button
                     type="button"
@@ -293,7 +336,7 @@
 
         </header>
 
-        <!-- 各項功能的顯示位置 -->
+        <!-- 健康管理功能 -->
 
         <div id="view"></div>
 
@@ -311,7 +354,7 @@
 
 
     <!-- =========================
-         JavaScript 錯誤偵測
+         JavaScript 錯誤處理
     ========================== -->
 
     <script>
@@ -325,12 +368,6 @@
             const status =
                 document.getElementById('loadingStatus');
 
-            const submit =
-                document.getElementById('authSubmit');
-
-            const toggle =
-                document.getElementById('authToggle');
-
             if (status) {
 
                 status.textContent = message;
@@ -339,26 +376,30 @@
 
             }
 
-            if (submit) {
+            document.getElementById(
+                'authSubmit'
+            ).disabled = true;
 
-                submit.disabled = true;
+            document.getElementById(
+                'authToggle'
+            ).disabled = true;
 
-            }
-
-            if (toggle) {
-
-                toggle.disabled = true;
-
-            }
+            console.error(message);
 
         }
 
         window.addEventListener('error', function(event) {
 
-            if (event.target instanceof HTMLScriptElement) {
+            if (
+                event.target instanceof HTMLScriptElement
+            ) {
 
                 showLoadError(
-                    '程式載入失敗：' + event.target.src
+
+                    '程式載入失敗：' +
+
+                    event.target.src
+
                 );
 
                 return;
@@ -398,117 +439,228 @@
 
 
     <!-- =========================
-         Supabase 連線設定
+         載入最新版連線設定
     ========================== -->
 
-    <script src="config.js?v=4"></script>
+    <script src="config.js?v=6"></script>
 
 
     <!-- =========================
-         健康管理核心功能
+         健康管理核心程式
     ========================== -->
 
-    <script src="app.js?v=4"></script>
+    <script src="app.js?v=6"></script>
 
 
     <!-- =========================
-         會員登入及註冊功能
+         會員登入及註冊
     ========================== -->
 
-    <script src="auth.js?v=4"></script>
+    <script src="auth.js?v=6"></script>
 
 
     <!-- =========================
-         確認系統是否正常載入
+         系統初始化及連線測試
     ========================== -->
 
     <script>
 
-        window.addEventListener('DOMContentLoaded', () => {
+        async function checkConnection() {
 
-            if (window.fitlifeLoadFailed) {
+            const dot =
+                document.getElementById('connectionDot');
 
-                return;
+            const text =
+                document.getElementById('connectionText');
 
-            }
+            try {
 
-            if (!window.supabase) {
+                const response = await fetch(
 
-                showLoadError(
-                    'Supabase 套件載入失敗。'
+                    window.FIT_CONFIG.url +
+                    '/auth/v1/health',
+
+                    {
+
+                        method: 'GET',
+
+                        headers: {
+
+                            apikey: window.FIT_CONFIG.key
+
+                        },
+
+                        cache: 'no-store'
+
+                    }
+
                 );
 
-                return;
+                if (!response.ok) {
 
-            }
+                    throw new Error(
+                        'HTTP ' + response.status
+                    );
 
-            if (!window.FIT_CONFIG) {
+                }
 
-                showLoadError(
-                    '找不到 config.js 連線設定。'
+                dot.className =
+                    'status-dot online';
+
+                text.textContent =
+                    '♡ Supabase 雲端連線正常';
+
+                console.log(
+                    'Supabase connection successful'
                 );
 
-                return;
+                return true;
 
-            }
+            } catch (error) {
 
-            if (typeof window.fitOpen !== 'function') {
+                dot.className =
+                    'status-dot offline';
 
-                showLoadError(
-                    'app.js 未正常載入，請檢查程式碼。'
+                text.textContent =
+                    '雲端連線失敗：' + error.message;
+
+                console.error(
+                    'Supabase connection failed:',
+                    error
                 );
 
-                return;
+                return false;
 
             }
 
-            if (typeof mascot !== 'function') {
+        }
 
-                showLoadError(
-                    'app.js 缺少 mascot() 函數。'
+
+        window.addEventListener(
+
+            'DOMContentLoaded',
+
+            async () => {
+
+                if (window.fitlifeLoadFailed) {
+
+                    return;
+
+                }
+
+                // 確認 Supabase 套件
+
+                if (!window.supabase) {
+
+                    showLoadError(
+                        'Supabase 套件載入失敗。'
+                    );
+
+                    return;
+
+                }
+
+                // 確認 config.js
+
+                if (!window.FIT_CONFIG) {
+
+                    showLoadError(
+                        '找不到 config.js。'
+                    );
+
+                    return;
+
+                }
+
+                // 確認 app.js
+
+                if (
+                    typeof window.fitOpen !== 'function'
+                ) {
+
+                    showLoadError(
+                        'app.js 未正常載入。'
+                    );
+
+                    return;
+
+                }
+
+                // 確認卡通兔兔
+
+                if (
+                    typeof mascot !== 'function'
+                ) {
+
+                    showLoadError(
+                        '找不到 mascot() 函數。'
+                    );
+
+                    return;
+
+                }
+
+                // 確認會員系統
+
+                if (!window.fitClient) {
+
+                    showLoadError(
+                        'auth.js 未成功初始化。'
+                    );
+
+                    return;
+
+                }
+
+                // 確認登入事件
+
+                if (
+                    typeof document.getElementById(
+                        'authForm'
+                    ).onsubmit !== 'function'
+                ) {
+
+                    showLoadError(
+                        '登入事件未成功設定。'
+                    );
+
+                    return;
+
+                }
+
+                // 清除載入提示
+
+                document.getElementById(
+                    'loadingStatus'
+                ).textContent = '';
+
+                // 顯示實際載入的 URL
+
+                console.log(
+
+                    '目前 Supabase URL:',
+
+                    window.FIT_CONFIG.url
+
                 );
 
-                return;
+                // 啟用登入及註冊
+
+                document.getElementById(
+                    'authSubmit'
+                ).disabled = false;
+
+                document.getElementById(
+                    'authToggle'
+                ).disabled = false;
+
+                // 測試 Supabase
+
+                await checkConnection();
 
             }
 
-            if (!window.fitClient) {
-
-                showLoadError(
-                    'auth.js 未成功初始化會員系統。'
-                );
-
-                return;
-
-            }
-
-            if (
-                typeof document.getElementById(
-                    'authForm'
-                ).onsubmit !== 'function'
-            ) {
-
-                showLoadError(
-                    '會員登入事件未成功設定。'
-                );
-
-                return;
-
-            }
-
-            document.getElementById(
-                'authSubmit'
-            ).disabled = false;
-
-            document.getElementById(
-                'authToggle'
-            ).disabled = false;
-
-            document.getElementById(
-                'loadingStatus'
-            ).textContent = '';
-
-        });
+        );
 
     </script>
 
