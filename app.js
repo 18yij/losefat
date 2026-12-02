@@ -2700,16 +2700,7 @@ document.addEventListener('click', event => {
 
             }
 
-            db.body = db.body.filter(
-
-                x => x.date !== date
-
-            );
-
-            add('body', record);
-
-            break;
-
+            
         }
 
 
