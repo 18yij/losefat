@@ -14,7 +14,7 @@
 
     <title>小日子 FitLife ♡</title>
 
-    <!-- 網站字體 -->
+    <!-- Google 網站字體 -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -27,10 +27,10 @@
         href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- 網站樣式 -->
+    <!-- 網站美術設計 -->
 
     <link rel="stylesheet"
-          href="style.css?v=6">
+          href="style.css?v=7">
 
     <style>
 
@@ -80,6 +80,7 @@
             border-radius: 50%;
             background: #D6B49C;
             display: inline-block;
+            flex-shrink: 0;
         }
 
         .status-dot.online {
@@ -100,50 +101,68 @@
 
 <body>
 
-    <!-- =========================
-         會員登入及註冊頁面
-    ========================== -->
+
+    <!-- =================================
+         01. 會員登入與註冊頁面
+    ================================== -->
 
     <section id="auth" class="auth">
 
-        <!-- 左側卡通區域 -->
+        <!-- 左側卡通兔兔 -->
 
         <div class="auth-art" id="authArt">
 
             <div class="fallback-mascot">
+
                 🐰
+
             </div>
 
             <h2>
+
                 每天一點點，照顧自己 ♡
+
             </h2>
 
             <p>
+
                 你的私人健康生活手帳
+
             </p>
 
         </div>
 
-        <!-- 會員登入卡片 -->
+
+        <!-- 右側會員登入區域 -->
 
         <div class="card auth-card">
 
             <span class="pill">
+
                 ♡ 小日子 FitLife
+
             </span>
 
             <h1 id="authTitle">
+
                 歡迎回家 🌷
+
             </h1>
 
             <p id="authIntro">
+
                 為自己留一點溫柔的時間。
+
             </p>
 
-            <form id="authForm"
-                  onsubmit="event.preventDefault();">
 
-                <!-- Email -->
+            <!-- 登入與註冊表單 -->
+
+            <form
+                id="authForm"
+                onsubmit="event.preventDefault();">
+
+                <!-- 電子郵件 -->
 
                 <label>
 
@@ -158,7 +177,8 @@
 
                 </label>
 
-                <!-- Password -->
+
+                <!-- 密碼 -->
 
                 <label>
 
@@ -174,6 +194,7 @@
 
                 </label>
 
+
                 <!-- 登入按鈕 -->
 
                 <button
@@ -187,7 +208,8 @@
 
             </form>
 
-            <!-- 註冊按鈕 -->
+
+            <!-- 註冊／登入切換 -->
 
             <button
                 id="authToggle"
@@ -199,12 +221,15 @@
 
             </button>
 
+
             <!-- 登入訊息 -->
 
-            <p id="authMsg"
-               role="status"
-               aria-live="polite">
+            <p
+                id="authMsg"
+                role="status"
+                aria-live="polite">
             </p>
+
 
             <!-- 系統載入狀態 -->
 
@@ -213,6 +238,7 @@
                 正在準備你的小日子…
 
             </p>
+
 
             <!-- Supabase 連線狀態 -->
 
@@ -231,8 +257,15 @@
 
             </div>
 
-            <p class="muted"
-               style="text-align:center; margin-top:24px;">
+
+            <!-- 登入頁面底部 -->
+
+            <p
+                class="muted"
+                style="
+                    text-align: center;
+                    margin-top: 24px;
+                ">
 
                 ♡ 你的私人健康生活手帳 ♡
 
@@ -243,9 +276,10 @@
     </section>
 
 
-    <!-- =========================
-         側邊導覽列
-    ========================== -->
+
+    <!-- =================================
+         02. 側邊功能導覽列
+    ================================== -->
 
     <aside hidden>
 
@@ -254,12 +288,18 @@
             🐰 小日子
 
             <small>
+
                 FitLife
+
             </small>
 
         </div>
 
+
+        <!-- app.js 自動生成導覽按鈕 -->
+
         <nav id="nav"></nav>
+
 
         <p class="note">
 
@@ -274,9 +314,10 @@
     </aside>
 
 
-    <!-- =========================
-         會員主頁面
-    ========================== -->
+
+    <!-- =================================
+         03. 會員健康管理主頁面
+    ================================== -->
 
     <main hidden>
 
@@ -285,25 +326,31 @@
             <div>
 
                 <small>
+
                     YOUR LITTLE WELLNESS JOURNAL
+
                 </small>
 
                 <h1 id="heading">
+
                     今天的小日子 ♡
+
                 </h1>
 
             </div>
 
+
             <div>
 
-                <!-- 日期 -->
+                <!-- 選擇紀錄日期 -->
 
                 <input
                     type="date"
                     id="date"
                     aria-label="紀錄日期">
 
-                <!-- 登出 -->
+
+                <!-- 登出按鈕 -->
 
                 <button
                     type="button"
@@ -314,14 +361,17 @@
 
                 </button>
 
-                <!-- 雲端同步 -->
+
+                <!-- 雲端資料同步狀態 -->
 
                 <small
                     id="syncStatus"
-                    role="status">
+                    role="status"
+                    aria-live="polite">
                 </small>
 
-                <!-- 重試儲存 -->
+
+                <!-- 重新儲存資料 -->
 
                 <button
                     type="button"
@@ -336,9 +386,36 @@
 
         </header>
 
-        <!-- 健康管理功能 -->
+
+
+        <!-- =============================
+             04. 所有主要功能顯示區域
+
+             app.js 負責：
+             首頁 Dashboard
+             飲食與熱量紀錄
+             食物資料庫
+             身體數據
+             運動與步數
+             睡眠紀錄
+             服裝尺寸
+             歷史趨勢
+             個人設定
+
+             ai.js 負責：
+             照片上傳
+             手機相機
+             Gemini AI 食物辨識
+             食材與重量修改
+             熱量重新計算
+             儲存飲食紀錄
+        ============================== -->
 
         <div id="view"></div>
+
+
+
+        <!-- 網站底部 -->
 
         <footer>
 
@@ -346,16 +423,19 @@
 
             <br>
 
-            數據僅供參考，非醫療診斷。
+            數據及 AI 辨識結果僅供參考，
+
+            非醫療診斷或精確營養測量。
 
         </footer>
 
     </main>
 
 
-    <!-- =========================
-         JavaScript 錯誤處理
-    ========================== -->
+
+    <!-- =================================
+         05. JavaScript 錯誤偵測
+    ================================== -->
 
     <script>
 
@@ -368,6 +448,12 @@
             const status =
                 document.getElementById('loadingStatus');
 
+            const submit =
+                document.getElementById('authSubmit');
+
+            const toggle =
+                document.getElementById('authToggle');
+
             if (status) {
 
                 status.textContent = message;
@@ -376,102 +462,186 @@
 
             }
 
-            document.getElementById(
-                'authSubmit'
-            ).disabled = true;
+            if (submit) {
 
-            document.getElementById(
-                'authToggle'
-            ).disabled = true;
+                submit.disabled = true;
+
+            }
+
+            if (toggle) {
+
+                toggle.disabled = true;
+
+            }
 
             console.error(message);
 
         }
 
-        window.addEventListener('error', function(event) {
 
-            if (
-                event.target instanceof HTMLScriptElement
-            ) {
+        window.addEventListener(
 
-                showLoadError(
+            'error',
 
-                    '程式載入失敗：' +
+            function(event) {
 
-                    event.target.src
+                // AI 模組載入失敗時，
+                // 保留原本健康管理功能。
 
-                );
+                if (
+                    event.target instanceof
+                    HTMLScriptElement
+                ) {
 
-                return;
+                    const source =
+                        event.target.src || '';
 
-            }
+                    if (source.includes('/ai.js')) {
 
-            if (event.message) {
+                        console.error(
+                            'AI 模組載入失敗：',
+                            source
+                        );
 
-                showLoadError(
+                        return;
 
-                    '程式發生錯誤：' +
+                    }
 
-                    event.message +
+                    showLoadError(
 
-                    '（第 ' +
+                        '程式載入失敗：' +
+                        source
 
-                    event.lineno +
+                    );
 
-                    ' 行）'
+                    return;
 
-                );
+                }
 
-            }
 
-        }, true);
+                if (event.message) {
+
+                    const filename =
+                        event.filename || '';
+
+                    // AI 模組發生錯誤時，
+                    // 不停用會員登入功能。
+
+                    if (filename.includes('/ai.js')) {
+
+                        console.error(
+
+                            'AI 模組錯誤：',
+
+                            event.message
+
+                        );
+
+                        return;
+
+                    }
+
+                    showLoadError(
+
+                        '程式發生錯誤：' +
+
+                        event.message +
+
+                        '（第 ' +
+
+                        event.lineno +
+
+                        ' 行）'
+
+                    );
+
+                }
+
+            },
+
+            true
+
+        );
 
     </script>
 
 
-    <!-- =========================
-         Supabase 套件
-    ========================== -->
+
+    <!-- =================================
+         06. Supabase JavaScript 套件
+    ================================== -->
 
     <script
         src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
     </script>
 
 
-    <!-- =========================
-         載入最新版連線設定
-    ========================== -->
 
-    <script src="config.js?v=6"></script>
+    <!-- =================================
+         07. Supabase 連線設定
 
+         必須先載入 config.js
+    ================================== -->
 
-    <!-- =========================
-         健康管理核心程式
-    ========================== -->
-
-    <script src="app.js?v=6"></script>
+    <script src="config.js?v=7"></script>
 
 
-    <!-- =========================
-         會員登入及註冊
-    ========================== -->
 
-    <script src="auth.js?v=6"></script>
+    <!-- =================================
+         08. 健康管理核心程式
+    ================================== -->
+
+    <script src="app.js?v=7"></script>
 
 
-    <!-- =========================
-         系統初始化及連線測試
-    ========================== -->
+
+    <!-- =================================
+         09. 會員登入與註冊
+    ================================== -->
+
+    <script src="auth.js?v=7"></script>
+
+
+
+    <!-- =================================
+         10. AI 智慧圖片辨識
+
+         新增的 AI 功能
+         必須放在 app.js 與 auth.js 後面
+    ================================== -->
+
+    <script src="ai.js?v=1"></script>
+
+
+
+    <!-- =================================
+         11. Supabase 雲端連線檢查
+    ================================== -->
 
     <script>
 
         async function checkConnection() {
 
             const dot =
-                document.getElementById('connectionDot');
+                document.getElementById(
+                    'connectionDot'
+                );
 
             const text =
-                document.getElementById('connectionText');
+                document.getElementById(
+                    'connectionText'
+                );
+
+            const controller =
+                new AbortController();
+
+            const timeout = setTimeout(
+
+                () => controller.abort(),
+
+                10000
+
+            );
 
             try {
 
@@ -486,11 +656,14 @@
 
                         headers: {
 
-                            apikey: window.FIT_CONFIG.key
+                            apikey:
+                                window.FIT_CONFIG.key
 
                         },
 
-                        cache: 'no-store'
+                        cache: 'no-store',
+
+                        signal: controller.signal
 
                     }
 
@@ -499,7 +672,10 @@
                 if (!response.ok) {
 
                     throw new Error(
-                        'HTTP ' + response.status
+
+                        'HTTP ' +
+                        response.status
+
                     );
 
                 }
@@ -511,7 +687,9 @@
                     '♡ Supabase 雲端連線正常';
 
                 console.log(
+
                     'Supabase connection successful'
+
                 );
 
                 return true;
@@ -522,19 +700,35 @@
                     'status-dot offline';
 
                 text.textContent =
-                    '雲端連線失敗：' + error.message;
+
+                    error.name === 'AbortError'
+
+                    ? '雲端連線逾時，請檢查網路'
+
+                    : '雲端連線失敗：' +
+                      error.message;
 
                 console.error(
+
                     'Supabase connection failed:',
-                    error
+
+                    error.message
+
                 );
 
                 return false;
+
+            } finally {
+
+                clearTimeout(timeout);
 
             }
 
         }
 
+
+
+        <!-- 系統初始化 -->
 
         window.addEventListener(
 
@@ -548,43 +742,54 @@
 
                 }
 
+
                 // 確認 Supabase 套件
 
                 if (!window.supabase) {
 
                     showLoadError(
+
                         'Supabase 套件載入失敗。'
+
                     );
 
                     return;
 
                 }
+
 
                 // 確認 config.js
 
                 if (!window.FIT_CONFIG) {
 
                     showLoadError(
-                        '找不到 config.js。'
+
+                        '找不到 config.js 連線設定。'
+
                     );
 
                     return;
 
                 }
+
 
                 // 確認 app.js
 
                 if (
-                    typeof window.fitOpen !== 'function'
+                    typeof window.fitOpen !==
+                    'function'
                 ) {
 
                     showLoadError(
+
                         'app.js 未正常載入。'
+
                     );
 
                     return;
 
                 }
+
 
                 // 確認卡通兔兔
 
@@ -593,48 +798,85 @@
                 ) {
 
                     showLoadError(
+
                         '找不到 mascot() 函數。'
+
                     );
 
                     return;
 
                 }
+
 
                 // 確認會員系統
 
                 if (!window.fitClient) {
 
                     showLoadError(
+
                         'auth.js 未成功初始化。'
+
                     );
 
                     return;
 
                 }
+
 
                 // 確認登入事件
 
-                if (
-                    typeof document.getElementById(
+                const form =
+                    document.getElementById(
                         'authForm'
-                    ).onsubmit !== 'function'
+                    );
+
+                if (
+
+                    typeof form.onsubmit !==
+                    'function'
+
                 ) {
 
                     showLoadError(
+
                         '登入事件未成功設定。'
+
                     );
 
                     return;
 
                 }
+
 
                 // 清除載入提示
 
                 document.getElementById(
+
                     'loadingStatus'
+
                 ).textContent = '';
 
-                // 顯示實際載入的 URL
+
+                // 啟用登入按鈕
+
+                document.getElementById(
+
+                    'authSubmit'
+
+                ).disabled = false;
+
+
+                // 啟用註冊按鈕
+
+                document.getElementById(
+
+                    'authToggle'
+
+                ).disabled = false;
+
+
+                // 顯示 Supabase URL
+                // 不顯示任何私人金鑰
 
                 console.log(
 
@@ -644,19 +886,17 @@
 
                 );
 
-                // 啟用登入及註冊
 
-                document.getElementById(
-                    'authSubmit'
-                ).disabled = false;
-
-                document.getElementById(
-                    'authToggle'
-                ).disabled = false;
-
-                // 測試 Supabase
+                // 測試雲端連線
 
                 await checkConnection();
+
+
+                console.log(
+
+                    '小日子 FitLife V3.0 已初始化'
+
+                );
 
             }
 
